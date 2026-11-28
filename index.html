@@ -5,58 +5,161 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio - Proyecto Desarrollo Web</title>
-    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <!-- Bootstrap 5.3 local -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        .carousel-slide-box {
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .carousel-img-box {
+            height: 320px;
+            background-color: #141414;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .carousel-img-box img {
+            max-height: 100%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+    </style>
 </head>
 
 <body>
 
-    <header class="p-3 text-bg-dark">
-        <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-            <a href="#" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none fw-bold fs-5 me-lg-4">
-                Sistema
-            </a>
+    <header>
+        <nav class="navbar navbar-expand-md bg-light border-bottom">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">Sistemas</a>
 
-            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-                <li><a href="index.html" class="nav-link px-2 text-white">Inicio</a></li>
-                <li><a href="./pages/productos.html" class="nav-link px-2 text-white">Productos</a></li>
-            </ul>
-            
-            <div class="text-end">
-                <button type="button" class="btn btn-warning" id="btn-cerrar-sesion">Cerrar sesión</button>
-            </div>
-        </div>
-        </div>
-    </header>
-    
-    <main>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarContenido" aria-controls="navbarContenido" aria-expanded="false"
+                    aria-label="Alternar navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-        <div class="container">
+                <div class="collapse navbar-collapse" id="navbarContenido">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Link</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Opciones
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="pages/productos.html">Productos</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                        </li>
+                    </ul>
 
-            <div class="row">
-                <div class="col-12">
-                    <h1 class="text-center">Bienvenido al Sistema Administrativo de Productos</h1>
-                    <p class="text-center">Panel principal del sistema.</p>
+                    <form class="d-flex gap-2" role="search" onsubmit="return false;">
+                        <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
                 </div>
             </div>
+        </nav>
+    </header>
 
-        </div>        
+    <main class="container my-4">
+        <!-- Fila 1: Encabezado de bienvenida -->
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 id="saludo" class="display-6 fw-bold">Bienvenido al Sistema Administrativo de Productos</h1>
+                <p class="text-muted">Panel principal del sistema.</p>
+            </div>
+        </div>
 
-        
-    </main>  
+        <!-- Fila 2: Carrusel con perfil y dos diapositivas de imagen -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div id="carouselStacked" class="carousel slide border rounded-4 p-3 bg-white shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Panel de Inventario</h5>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary btn-sm d-flex align-items-center" type="button"
+                                data-bs-target="#carouselStacked" data-bs-slide="prev" aria-label="Anterior">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"
+                                    style="filter: invert(1); width: 1rem; height: 1rem;"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm d-flex align-items-center" type="button"
+                                data-bs-target="#carouselStacked" data-bs-slide="next" aria-label="Siguiente">
+                                <span class="carousel-control-next-icon" aria-hidden="true"
+                                    style="filter: invert(1); width: 1rem; height: 1rem;"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
 
+                    <div class="carousel-inner rounded-4">
+                        <!-- Diapositiva 1: Perfil de Usuario -->
+                        <div class="carousel-item active">
+                            <div class="carousel-slide-box bg-light border rounded-4 text-start align-items-start">
+                                <h6 class="fw-bold mb-3">Perfil de Usuario</h6>
+                                <p class="mb-1"><strong>Nombre:</strong> <span id="perfil-nombre"></span></p>
+                                <p class="mb-1"><strong>Correo:</strong> <span id="perfil-correo"></span></p>
+                                <p class="mb-1"><strong>Telefono:</strong> <span id="perfil-telefono"></span></p>
+                                <p class="mb-0"><strong>Ciudad:</strong> <span id="perfil-ciudad"></span></p>
+                            </div>
+                        </div>
+
+                        <!-- Diapositiva 2: Primera imagen -->
+                        <div class="carousel-item">
+                            <div class="carousel-img-box border rounded-4">
+                                <img src="img/J2TNPZJZG5GQBOL3LBPIRT4LCA.webp" alt="Ilustracion de Link en The Legend of Zelda">
+                            </div>
+                        </div>
+
+                        <!-- Diapositiva 3: Segunda imagen -->
+                        <div class="carousel-item">
+                            <div class="carousel-img-box border rounded-4">
+                                <img src="img/TotK_Zelda_imagen.webp" alt="Ilustracion de Zelda en Tears of the Kingdom">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accesos rapidos debajo del carrusel -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="pages/productos.html" class="btn btn-primary">Ir al Catalogo de Productos</a>
+                <a href="login.html" class="btn btn-outline-secondary ms-2">Cerrar Sesion</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Librerias locales: jQuery primero, luego Bootstrap Bundle y logica del home -->
     <script src="js/jquery-4.1.0.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/home.js"></script>
 
-    <script>
-        $(document).ready(function(){
-            $("#btn-cerrar-sesion").on("click",function(){
-                if(confirm("Desea cerrar sesión?")){
-                    window.location.href="login.html";
-                }//
-            });
-        });
-    </script>
 </body>
 
 </html>

@@ -9,12 +9,12 @@ if (usuarioGuardado) {
     document.getElementById("saludo").textContent = "Bienvenido, " + usuarioGuardado;
 }
 
-// 2. Simulacion de datos obtenidos de una base de datos
+// 2. Datos del perfil de usuario
 // (En modulos futuros estos datos vendran de un backend/base de datos)
 const datosUsuario = {
-    nombre: "Fermin Alonso Benitez Guardado",
-    correo: "alonso.benitez@correo.com",
-    telefono: "(667) 555-0123",
+    nombre: "Sergio Galindo",
+    correo: "sj.galindo21@infop.uas.edu.mx",
+    telefono: "6677550910",
     ciudad: "Culiacan, Sinaloa"
 };
 
