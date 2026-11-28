@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesion - Proyecto Desarrollo Web</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <style>
+        html, body {height: 100%;}
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+        }
+
+        .form-signin {
+            max-width: 330px;
+            padding: 1rem;
+            width: 100%;
+        }
+
+        .form-signin .form-floating:focus-within {
+            z-index: 2;
+        }
+
+        .form-signin input[type="email"] {
+            margin-bottom: -1px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .form-signin input[type="password"] {
+            margin-bottom: 10px;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="container form-signin">
+                <h2>Iniciar Sesion</h2>
+                <form id="formulario-login">                  
+                    <div>
+                        <label for="usuario">Usuario:</label>
+                        <input type="text" id="usuario" placeholder="Ingresa tu usuario" class="form-control" name="usuario">
+                    </div>
+                    <br>
+                    <div>
+                        <label for="contrasenia">Contraseña:</label>
+                        <input type="password" id="contrasenia" placeholder="Ingresa tu contraseña" class="form-control" name="contrasenia">
+                    </div>
+                    <br>
+                    <button type="button" class="btn btn-outline-primary w-100" id="btnIngresar">Ingresar</button>
+                </form>
+                <br>
+                <div class="alert alert-danger" id="mensaje-error" style="display: none;"></div>                
+        </div>
+
+    </div>
+    <script src="js/jquery-4.1.0.min.js"></script>
+    <!--<script src="js/login.js"></script>-->
+
+    <script>
+        $(document).ready(function(){
+           
+            $("#btnIngresar").on("click",function(){
+                var usuario = $("#formulario-login [name='usuario']").val();
+                var contrasenia = $("#formulario-login [name='contrasenia']").val();
+
+                if(usuario == "" || contrasenia == ""){
+                    $("#mensaje-error").show(500).html("Ingrese datos");
+                    return;
+                }//
+
+                if(usuario == "Admin" && contrasenia == "12345"){
+                    window.location.href = "index.html";
+                }else{
+                    $("#mensaje-error").show(500).html("Datos incorrectos");
+                }//
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

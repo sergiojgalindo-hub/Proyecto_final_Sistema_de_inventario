@@ -5,98 +5,240 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalogo de Productos - Proyecto Desarrollo Web</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <!-- Font Awesome Free CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
 </head>
 
 <body>
 
-    <header>
-        <h2>Sistema de Inventario</h2>
-        <nav>
-            <a href="home.html">Inicio</a> |
-            <a href="../index.html">Cerrar Sesion</a>
-        </nav>
-    </header>
+    <header class="p-3 text-bg-dark">
+        <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="#" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none fw-bold fs-5 me-lg-4">
+                Sistema
+            </a>
 
-    <hr>
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="../index.html" class="nav-link px-2 text-white">Inicio</a></li>
+                <li><a href="productos.html" class="nav-link px-2 text-white">Productos</a></li>
+            </ul>
+            
+            <div class="text-end">
+                <button type="button" class="btn btn-warning" id="btn-cerrar-sesion">Cerrar sesión</button>
+            </div>
+        </div>
+        </div>
+    </header>
 
     <main>
 
         <!-- Cabecera -->
-        <section>
-            <h2>Catalogo de Productos</h2>
-            <button type="button" id="btn-mostrar-formulario">Registrar Producto</button>
-        </section>
+        <div class="container mt-3">
+            <div class="row">
+                <div class="col-6">
+                    <h2>Catalogo de Productos</h2>
+                </div>
+                <div class="col-6">
+                    <div class="float-end">
+                        <button type="button" 
+                                id="btn-mostrar-formulario" 
+                                class="btn btn-outline-primary" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#modal-registrar-producto">
+                                    Registrar Producto
+                        </button>
+                    </div>
+                    <span class="clearfix"></span>
+                </div>
+            </div>
+        </div>
 
-        <br>
 
-        <!-- Formulario para agregar / editar (oculto) -->
-        <section id="seccion-formulario" hidden>
-            <fieldset>
-                <legend id="titulo-formulario">Registrar Producto</legend>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
 
-                <form id="formulario-producto">
-                    <p>
-                        <label for="nombre">Nombre:</label><br>
-                        <input type="text" id="nombre" required>
-                    </p>
+                    <table class="table table-hover table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Precio Unitario</th>
+                            <th>Cantidad</th>
+                            <th>Precio de Venta</th>
+                            <th>Fecha de Alta</th>
+                            <th>Cantidad de Ganancia</th>
+                            <th width="8%">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr>
+                            <td>Computadora Laptop</td>
+                            <td>Apple</td>
+                            <td>$50,000.00</td>
+                            <td>10</td>
+                            <td>$65,000.00</td>
+                            <td>2026-11-20</td>
+                            <td>$15,000.00</td>
+                            <td>
+                                <button type="button" data-accion="editar" data-indice="0" class="btn btn-outline-warning">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button type="button" 
+                                        data-accion="eliminar" 
+                                        data-indice="0" 
+                                        class="btn btn-outline-danger"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modal-eliminar-producto"
+                                        >
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Iphone DUO</td>
+                            <td>Apple</td>
+                            <td>$30,000.00</td>
+                            <td>10</td>
+                            <td>$40,000.00</td>
+                            <td>2026-11-20</td>
+                            <td>$10,000.00</td>
+                            <td>
+                                <button type="button" data-accion="editar" data-indice="0" class="btn btn-outline-warning">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button type="button" 
+                                        data-accion="eliminar" 
+                                        data-indice="0" 
+                                        class="btn btn-outline-danger"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modal-eliminar-producto"
+                                        >
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Bocinas Inalambrica</td>
+                            <td>JBL</td>
+                            <td>$4,000.00</td>
+                            <td>10</td>
+                            <td>$5,000.00</td>
+                            <td>2026-11-20</td>
+                            <td>$1,000.00</td>
+                            <td>
+                                <button type="button" data-accion="editar" data-indice="0" class="btn btn-outline-warning">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button type="button" 
+                                        data-accion="eliminar" 
+                                        data-indice="0" 
+                                        class="btn btn-outline-danger"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modal-eliminar-producto"
+                                        >
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    </table>
 
-                    <p>
-                        <label for="marca">Marca:</label><br>
-                        <input type="text" id="marca" required>
-                    </p>
-
-                    <p>
-                        <label for="precio-unitario">Precio Unitario:</label><br>
-                        <input type="number" id="precio-unitario" step="0.01" required>
-                    </p>
-
-                    <p>
-                        <label for="cantidad">Cantidad:</label><br>
-                        <input type="number" id="cantidad" required>
-                    </p>
-
-                    <p>
-                        <label for="precio-venta">Precio de Venta:</label><br>
-                        <input type="number" id="precio-venta" step="0.01" required>
-                    </p>
-
-                    <p>
-                        <label for="fecha-alta">Fecha de Alta:</label><br>
-                        <input type="date" id="fecha-alta" required>
-                    </p>
-
-                    <button type="submit" id="btn-guardar">Guardar</button>
-                    <button type="button" id="btn-cancelar">Cancelar</button>
-                </form>
-            </fieldset>
-            <br>
-        </section>
-
-        <!-- Tabla de productos -->
-        <section>
-            <table border="1">
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Marca</th>
-                        <th>Precio Unitario</th>
-                        <th>Cantidad</th>
-                        <th>Precio de Venta</th>
-                        <th>Fecha de Alta</th>
-                        <th>Cantidad de Ganancia</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="cuerpo-tabla">
-                    <!-- Filas dinamicas generadas por JavaScript -->
-                </tbody>
-            </table>
-            <p id="mensaje-vacio">No hay productos registrados.</p>
-        </section>
-
+                </div>
+            </div>
+        </div>
+        
     </main>
 
-    <script src="../js/productos.js"></script>
+
+
+    <!--MODAL DE PRODUCTOS-->
+    <div class="modal fade" tabindex="-1" id="modal-registrar-producto">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Registrar producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formulario-producto">
+                    <div class="mb-3">
+                        <label for="nombre">Nombre:</label><br>
+                        <input type="text" id="nombre" required class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="marca">Marca:</label><br>
+                        <input type="text" id="marca" required class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="precio-unitario">Precio Unitario:</label><br>
+                        <input type="number" id="precio-unitario" step="0.01" required class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cantidad">Cantidad:</label><br>
+                        <input type="number" id="cantidad" required class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="precio-venta">Precio de Venta:</label><br>
+                        <input type="number" id="precio-venta" step="0.01" required class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="fecha-alta">Fecha de Alta:</label><br>
+                        <input type="date" id="fecha-alta" required class="form-control">
+                    </div>            
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btn-cancelar">Salir</button>
+                <button type="button" class="btn btn-primary" id="btn-guardar">Guardar producto</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!---MODAL ELIMINAR--->
+    <div class="modal fade" tabindex="-1" id="modal-eliminar-producto">
+    <div class="modal-dialog">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Modal title</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <h2>¿Desea eliminar el registro?</h2>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Salir</button>
+            <button type="button" class="btn btn-danger">Confirmar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    
+    <script src="../js/jquery-4.1.0.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <!--<script src="../js/productos.js"></script>-->
+    <script>
+        $(document).ready(function(){
+            $("#btn-cerrar-sesion").on("click",function(){
+                if(confirm("Desea cerrar sesión?")){
+                    window.location.href="../login.html";
+                }//
+            });
+        });
+    </script>
 </body>
 
 </html>

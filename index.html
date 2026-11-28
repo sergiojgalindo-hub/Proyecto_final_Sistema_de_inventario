@@ -4,30 +4,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesion - Proyecto Desarrollo Web</title>
+    <title>Inicio - Proyecto Desarrollo Web</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
 </head>
 
 <body>
 
-    <h2>Iniciar Sesion</h2>
+    <header class="p-3 text-bg-dark">
+        <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="#" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none fw-bold fs-5 me-lg-4">
+                Sistema
+            </a>
 
-    <form id="formulario-login">
-        <p id="mensaje-error" hidden></p>
-
-        <div>
-            <label for="usuario">Usuario:</label>
-            <input type="text" id="usuario" placeholder="Ingresa tu usuario">
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="index.html" class="nav-link px-2 text-white">Inicio</a></li>
+                <li><a href="./pages/productos.html" class="nav-link px-2 text-white">Productos</a></li>
+            </ul>
+            
+            <div class="text-end">
+                <button type="button" class="btn btn-warning" id="btn-cerrar-sesion">Cerrar sesión</button>
+            </div>
         </div>
-        <br>
-        <div>
-            <label for="contrasenia">Contrasenia:</label>
-            <input type="password" id="contrasenia" placeholder="Ingresa tu contrasenia">
         </div>
-        <br>
-        <button type="submit">Ingresar</button>
-    </form>
+    </header>
+    
+    <main>
 
-    <script src="js/login.js"></script>
+        <div class="container">
+
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="text-center">Bienvenido al Sistema Administrativo de Productos</h1>
+                    <p class="text-center">Panel principal del sistema.</p>
+                </div>
+            </div>
+
+        </div>        
+
+        
+    </main>  
+
+    <script src="js/jquery-4.1.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+            $("#btn-cerrar-sesion").on("click",function(){
+                if(confirm("Desea cerrar sesión?")){
+                    window.location.href="login.html";
+                }//
+            });
+        });
+    </script>
 </body>
 
 </html>
