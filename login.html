@@ -85,7 +85,7 @@
             dataType: 'json',
             success: function (respuesta) {
                 if(respuesta.status)
-                    window.location.href = "index.html";
+                    window.location.href = "index.php";
                 else
                     $("#mensaje-error").show(500).html(respuesta.mensaje);
             },

@@ -3,6 +3,7 @@
     $user = $_POST["usuario"];
     $password = $_POST["contrasenia"];
     $status = false;
+    session_start();
 
     require_once "../config/conexion.php";
 
@@ -25,6 +26,7 @@
             if($usuarios[0]["EstaActivo"])
             {
                 $status = true;
+                $_SESSION['autenticado'] = true;
                 $mensaje = "";
             }else
             {
