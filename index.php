@@ -63,7 +63,7 @@ if($_SESSION['autenticado']){
                         <li><a class="dropdown-item" href="#">Action</a></li>
                         <li><a class="dropdown-item" href="#">Another action</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="./pages/productos.html">Productos</a></li>
+                        <li><a class="dropdown-item" href="./pages/productos.php">Productos</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
