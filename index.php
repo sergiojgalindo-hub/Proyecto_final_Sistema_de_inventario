@@ -16,12 +16,27 @@ if($_SESSION['autenticado']){
     <link rel="stylesheet" href="css/bootstrap.min.css" />
 
     <style>
-        .carousel-item img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-        }
-    </style>
+    .carousel-item img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1;
+    }
+</style>
 </head>
 
 <body>
@@ -135,7 +150,19 @@ if($_SESSION['autenticado']){
         </div>        
 
         
-    </main>  
+    </main>
+    <footer class="bg-dark text-white py-3 mt-auto">
+    <div class="container-fluid">
+        <div class="row align-items-center text-center">
+            <div class="col-md-6 text-md-start">
+                <span class="fw-semibold">Usuario: <?= $_SESSION["nombreUsuario"] ?></span>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small class="text-white-50"></small>
+            </div>
+        </div>
+    </div>
+    </footer>  
 
     <script src="js/jquery-4.1.0.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
