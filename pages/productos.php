@@ -1,8 +1,11 @@
 <?php
-error_reporting(E_ERROR | E_PARSE);
-session_start();
-if (!empty($_SESSION["autenticado"])) {
+    error_reporting(E_ERROR | E_PARSE);
+    session_start();
+
+if($_SESSION['autenticado']){
+
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -13,60 +16,65 @@ if (!empty($_SESSION["autenticado"])) {
     <link rel="stylesheet" href="../css/bootstrap.min.css" />
     <!-- Font Awesome Free CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
     <style>
         html, body {
             height: 100%;
             margin: 0;
         }
+
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
+
         main {
             flex: 1;
         }
+
     </style>
 </head>
+
 
 <body>
 
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="../index.php">Sistemas</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="../index.php">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Opciones
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="productos.php">Productos</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                    </li>
-                </ul>
-                <div class="d-flex ms-auto">
-                    <a href="../api/logout.php" class="btn btn-outline-danger">
-                        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
-                    </a>
-                </div>
-            </div>
+    <div class="container-fluid">
+        <a class="navbar-brand" href="../index.php">Sistemas</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="../index.php">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+            </li>
+            <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Opciones
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="./pages/productos/ListadoProductos.php">Productos</a></li>
+            </ul>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </li>
+        </ul>
+        <div class="d-flex ms-auto">
+            <a href="../api/logout.php" class="btn btn-outline-danger">
+                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+            </a>
         </div>
+        </div>
+    </div>
     </nav>
 
 
@@ -284,14 +292,15 @@ if (!empty($_SESSION["autenticado"])) {
     </div>
 </div>
 
-<footer class="bg-dark text-white py-3 mt-auto">
+    <footer class="bg-dark text-white py-3 mt-auto">
         <div class="container-fluid">
             <div class="row align-items-center text-center">
                 <div class="col-md-6 text-md-start">
-                    <span class="fw-semibold">Usuario: <?= $_SESSION["nombreUsuario"] ?></span>
+                    <span class="fw-semibold">Usuario: <?=$_SESSION['nombreUsuario']?></span>
                 </div>
                 <div class="col-md-6 text-md-end">
-                    <small class="text-white-50"></small>
+                    <small class="text-white-50">
+                    </small>
                 </div>
             </div>
         </div>
@@ -309,12 +318,14 @@ if (!empty($_SESSION["autenticado"])) {
         
         function listadoProductos(){
             $.ajax({
-                url: '../api/productos.php',
+                url: '../api/productos/ListadoProductos.php',
                 type: 'GET',
                 dataType: 'json',
                 success: function (respuesta) {
 
                      if (respuesta.status) {
+
+                        console.log(respuesta);
 
                         $("#cuerpo-tabla").empty();
                         
@@ -324,13 +335,13 @@ if (!empty($_SESSION["autenticado"])) {
 
                             let fila = `
                                 <tr>
-                                    <td>${producto.nombre}</td>
-                                    <td>${producto.marca}</td>
-                                    <td>$${producto.precio_unitario.toFixed(2)}</td>
-                                    <td>${producto.cantidad}</td>
-                                    <td>$${producto.precio_venta.toFixed(2)}</td>
-                                    <td>${producto.fecha_alta}</td>
-                                    <td>$${ganancia.toFixed(2)}</td>
+                                    <td>${producto.Nombre}</td>
+                                    <td>${producto.Marca}</td>
+                                    <td>$${producto.PrecioUnitario}</td>
+                                    <td>${producto.Cantidad}</td>
+                                    <td>$${producto.PrecioVenta}</td>
+                                    <td>${producto.FechaAlta}</td>
+                                    <td>$${producto.CantidadGanancia}</td>
                                     <td>
                                         <button type="button"
                                             data-accion="editar"
@@ -362,87 +373,119 @@ if (!empty($_SESSION["autenticado"])) {
 
 
 
-        // GUARDAR PRODUCTO
-            $("#btn-guardar").on("click", function () {
+        
+    $("#btn-guardar").on("click", function () {
 
-                const formulario = $("#formulario-producto")[0];
+        const formulario = $("#formulario-producto")[0];
 
-                // Validar campos obligatorios
-                if (!formulario.checkValidity()) {
-                    formulario.reportValidity();
-                    return;
+        // Validar campos obligatorios
+        if (!formulario.checkValidity()) {
+            formulario.reportValidity();
+            return;
+        }
+
+        // Obtener valores del formulario
+        let nombre = $("#nombre").val();
+        let marca = $("#marca").val();
+        let precioUnitario = parseFloat($("#precio-unitario").val());
+        let cantidad = parseInt($("#cantidad").val());
+        let precioVenta = parseFloat($("#precio-venta").val());
+        let fechaAlta = $("#fecha-alta").val();
+
+        // Enviar datos mediante AJAX
+        $.ajax({
+            url: "../api/productos/AltaProductos.php",
+            type: "POST",
+            dataType: "json",
+            data: {
+                nombre: nombre,
+                marca: marca,
+                precio_unitario: precioUnitario,
+                cantidad: cantidad,
+                precio_venta: precioVenta,
+                fecha_alta: fechaAlta
+            },
+
+            success: function (respuesta) {
+
+                if (respuesta.status) {
+
+                    // Calcular ganancia por unidad
+                    let ganancia = precioVenta - precioUnitario;
+
+                    // Formatear precios
+                    let formatoPrecio = function (precio) {
+                        return "$" + precio.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                    };
+
+                    // Crear nueva fila
+                    let fila = $("<tr>");
+
+                    fila.append($("<td>").text(nombre));
+                    fila.append($("<td>").text(marca));
+                    fila.append($("<td>").text(formatoPrecio(precioUnitario)));
+                    fila.append($("<td>").text(cantidad));
+                    fila.append($("<td>").text(formatoPrecio(precioVenta)));
+                    fila.append($("<td>").text(fechaAlta));
+                    fila.append($("<td>").text(formatoPrecio(ganancia)));
+
+                    // Botones de acciones
+                    let indice = $("#cuerpo-tabla tr").length;
+
+                    let acciones = $("<td>");
+
+                    let btnEditar = $("<button>", {
+                        type: "button",
+                        class: "btn btn-outline-warning me-1",
+                        "data-accion": "editar",
+                        "data-indice": indice
+                    }).html('<i class="fa-solid fa-pencil"></i>');
+
+                    let btnEliminar = $("<button>", {
+                        type: "button",
+                        class: "btn btn-outline-danger",
+                        "data-accion": "eliminar",
+                        "data-indice": indice,
+                        "data-bs-toggle": "modal",
+                        "data-bs-target": "#modal-eliminar-producto"
+                    }).html('<i class="fa-regular fa-trash-can"></i>');
+
+                    acciones.append(btnEditar, btnEliminar);
+                    fila.append(acciones);
+
+                    // Agregar producto a la tabla
+                    $("#cuerpo-tabla").append(fila);
+
+                    // Limpiar formulario
+                    formulario.reset();
+
+                    // Cerrar modal
+                    let modal = bootstrap.Modal.getInstance(
+                        document.getElementById("modal-registrar-producto")
+                    );
+
+                    if (modal) {
+                        modal.hide();
+                    }
+
+                    alert(respuesta.mensaje);
+
+                } else {
+                    alert(respuesta.mensaje);
                 }
+            },
 
-                // Obtener valores del formulario
-                let nombre = $("#nombre").val();
-                let marca = $("#marca").val();
-                let precioUnitario = parseFloat($("#precio-unitario").val());
-                let cantidad = parseInt($("#cantidad").val());
-                let precioVenta = parseFloat($("#precio-venta").val());
-                let fechaAlta = $("#fecha-alta").val();
+            error: function (xhr, status, error) {
+                console.error("Error AJAX:", error);
+                console.error(xhr.responseText);
+                alert("Error al comunicarse con el servidor.");
+            }
+        });
 
-                // Calcular ganancia por unidad
-                let ganancia = precioVenta - precioUnitario;
-
-                // Formatear precios
-                let formatoPrecio = function (precio) {
-                    return "$" + precio.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    });
-                };
-
-                // Crear nueva fila
-                let fila = $("<tr>");
-
-                fila.append($("<td>").text(nombre));
-                fila.append($("<td>").text(marca));
-                fila.append($("<td>").text(formatoPrecio(precioUnitario)));
-                fila.append($("<td>").text(cantidad));
-                fila.append($("<td>").text(formatoPrecio(precioVenta)));
-                fila.append($("<td>").text(fechaAlta));
-                fila.append($("<td>").text(formatoPrecio(ganancia)));
-
-                // Botones de acciones
-                let indice = $("#cuerpo-tabla tr").length;
-
-                let acciones = $("<td>");
-
-                let btnEditar = $("<button>", {
-                    type: "button",
-                    class: "btn btn-outline-warning me-1",
-                    "data-accion": "editar",
-                    "data-indice": indice
-                }).html('<i class="fa-solid fa-pencil"></i>');
-
-                let btnEliminar = $("<button>", {
-                    type: "button",
-                    class: "btn btn-outline-danger",
-                    "data-accion": "eliminar",
-                    "data-indice": indice,
-                    "data-bs-toggle": "modal",
-                    "data-bs-target": "#modal-eliminar-producto"
-                }).html('<i class="fa-regular fa-trash-can"></i>');
-
-                acciones.append(btnEditar, btnEliminar);
-
-                fila.append(acciones);
-
-                // Agregar producto a la tabla
-                $("#cuerpo-tabla").append(fila);
-
-                // Limpiar formulario
-                formulario.reset();
-
-                // Cerrar modal
-                let modal = bootstrap.Modal.getInstance(
-                    document.getElementById("modal-registrar-producto")
-                );
-
-                modal.hide();
-
-            });
-
+    });
 
 
 
@@ -604,8 +647,13 @@ $("#modal-eliminar-producto").on("hidden.bs.modal", function () {
 </body>
 
 </html>
+
 <?php
-} else {
-    header("Location: ../login.html");
-}
+
+    }else
+    {
+        header('Location: ../login.html');
+        exit;
+    }
+
 ?>
