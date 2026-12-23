@@ -2,7 +2,10 @@
     error_reporting(E_ERROR | E_PARSE);
     session_start();
 
-    if ($_SESSION['autenticado']) {
+    if (!empty($_SESSION['autenticado'])) {
+        $nombreUsuario = $_SESSION['nombreUsuario'] ?? 'Usuario';
+        $rolUsuario = $_SESSION['rol'] ?? 'Usuario';
+        $esAdmin = ($rolUsuario === 'Administrador');
 ?>
 
 <!DOCTYPE html>
@@ -11,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catalogo de Productos - Proyecto Desarrollo Web</title>
+    <title>Catálogo de Productos - Vivero del Jardín Botánico</title>
 
     <link rel="stylesheet" href="../css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
@@ -26,10 +29,32 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            background-color: #f4f7f5;
         }
 
         main {
             flex: 1;
+        }
+
+        .navbar-botanico {
+            background-color: #1b4332;
+        }
+
+        .btn-botanico {
+            background-color: #1b4332;
+            border-color: #1b4332;
+            color: #ffffff;
+        }
+
+        .btn-botanico:hover {
+            background-color: #2d6a4f;
+            border-color: #2d6a4f;
+            color: #ffffff;
+        }
+
+        .table thead th {
+            background-color: #e9f5ee;
+            color: #1b4332;
         }
     </style>
 </head>
@@ -37,10 +62,11 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-botanico shadow-sm">
         <div class="container-fluid">
-
-            <a class="navbar-brand" href="../index.php">Sistemas</a>
+            <a class="navbar-brand fw-semibold" href="../index.php">
+                <i class="fa-solid fa-leaf me-2"></i>Vivero del Jardín Botánico
+            </a>
 
             <button class="navbar-toggler"
                 type="button"
@@ -49,789 +75,444 @@
                 aria-controls="navbarSupportedContent"
                 aria-expanded="false"
                 aria-label="Toggle navigation">
-
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="../index.php">Home</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
-                    </li>
-
-                    <li class="nav-item dropdown">
-
-                        <a class="nav-link dropdown-toggle"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-
-                            Opciones
+                        <a class="nav-link" href="../index.php">
+                            <i class="fa-solid fa-house me-1"></i> Inicio
                         </a>
-
-                        <ul class="dropdown-menu">
-
-                            <li>
-                                <a class="dropdown-item" href="#">Action</a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">Another action</a>
-                            </li>
-
-                            <li><hr class="dropdown-divider"></li>
-
-                            <li>
-                                <a class="dropdown-item" href="productos.php">
-                                    Productos
-                                </a>
-                            </li>
-
-                        </ul>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                        <a class="nav-link active" aria-current="page" href="productos.php">
+                            <i class="fa-solid fa-seedling me-1"></i> Productos
+                        </a>
                     </li>
-
+                    <li class="nav-item">
+                        <a class="nav-link" href="clientes.php">
+                            <i class="fa-solid fa-users me-1"></i> Clientes
+                        </a>
+                    </li>
+                    <?php if ($esAdmin): ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="usuarios.php">
+                            <i class="fa-solid fa-user-shield me-1"></i> Usuarios
+                        </a>
+                    </li>
+                    <?php endif; ?>
                 </ul>
 
-                <div class="d-flex ms-auto">
-                    <a href="../api/logout.php" class="btn btn-outline-danger">
-                        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                <div class="d-flex align-items-center gap-3 ms-auto">
+                    <span class="badge text-bg-light text-success">
+                        <i class="fa-solid fa-id-badge me-1"></i><?= htmlspecialchars($rolUsuario, ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+                    <a href="../api/logout.php" class="btn btn-outline-light btn-sm">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar sesión
                     </a>
                 </div>
-
             </div>
         </div>
     </nav>
 
-
     <main>
-
-        <!-- CABECERA -->
-        <div class="container mt-3">
-
-            <div class="row">
-
-                <div class="col-6">
-                    <h2>Catalogo de Productos</h2>
+        <div class="container py-4">
+            <!-- CABECERA -->
+            <div class="row align-items-center mb-3">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-0" style="color: #1b4332;">
+                        <i class="fa-solid fa-seedling me-2"></i>Catálogo de Productos
+                    </h2>
+                    <small class="text-muted">Inventario del vivero y tienda de regalos</small>
                 </div>
 
-                <div class="col-6">
+                <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                    <button type="button"
+                        id="btn-mostrar-formulario"
+                        class="btn btn-botanico"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modal-registrar-producto">
+                        <i class="fa-solid fa-plus me-1"></i> Registrar Producto
+                    </button>
+                </div>
+            </div>
 
-                    <div class="float-end">
-
-                        <button type="button"
-                            id="btn-mostrar-formulario"
-                            class="btn btn-outline-primary"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modal-registrar-producto">
-
-                            Registrar Producto
-
-                        </button>
-
+            <!-- TABLA DE PRODUCTOS -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped table-bordered align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Marca</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio de Venta</th>
+                                    <th>Fecha de Alta</th>
+                                    <th>Cantidad de Ganancia</th>
+                                    <th width="10%" class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpo-tabla">
+                            </tbody>
+                        </table>
                     </div>
-
-                    <span class="clearfix"></span>
-
                 </div>
             </div>
         </div>
-
-
-        <!-- TABLA DE PRODUCTOS -->
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-12">
-
-                    <table class="table table-hover table-striped table-bordered">
-
-                        <thead>
-                            <tr>
-                                <th>Nombre</th>
-                                <th>Marca</th>
-                                <th>Precio Unitario</th>
-                                <th>Cantidad</th>
-                                <th>Precio de Venta</th>
-                                <th>Fecha de Alta</th>
-                                <th>Cantidad de Ganancia</th>
-                                <th width="8%">Acciones</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="cuerpo-tabla">
-                        </tbody>
-
-                    </table>
-
-                </div>
-            </div>
-        </div>
-
     </main>
-
 
     <!-- MODAL REGISTRAR PRODUCTO -->
     <div class="modal fade" tabindex="-1" id="modal-registrar-producto">
-
         <div class="modal-dialog">
-
             <div class="modal-content">
-
                 <div class="modal-header">
-
-                    <h5 class="modal-title">Registrar producto</h5>
-
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Close">
-                    </button>
-
+                    <h5 class="modal-title fw-bold" style="color: #1b4332;">Registrar producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-body">
-
                     <form id="formulario-producto">
-
                         <div class="mb-3">
-                            <label for="nombre">Nombre:</label><br>
-                            <input type="text"
-                                id="nombre"
-                                required
-                                class="form-control">
+                            <label for="nombre" class="form-label">Nombre:</label>
+                            <input type="text" id="nombre" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label for="marca">Marca:</label><br>
-                            <input type="text"
-                                id="marca"
-                                required
-                                class="form-control">
+                            <label for="marca" class="form-label">Marca:</label>
+                            <input type="text" id="marca" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label for="precio-unitario">Precio Unitario:</label><br>
-                            <input type="number"
-                                id="precio-unitario"
-                                step="0.01"
-                                required
-                                class="form-control">
+                            <label for="precio-unitario" class="form-label">Precio Unitario:</label>
+                            <input type="number" id="precio-unitario" step="0.01" min="0" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label for="cantidad">Cantidad:</label><br>
-                            <input type="number"
-                                id="cantidad"
-                                required
-                                class="form-control">
+                            <label for="cantidad" class="form-label">Cantidad:</label>
+                            <input type="number" id="cantidad" min="0" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label for="precio-venta">Precio de Venta:</label><br>
-                            <input type="number"
-                                id="precio-venta"
-                                step="0.01"
-                                required
-                                class="form-control">
+                            <label for="precio-venta" class="form-label">Precio de Venta:</label>
+                            <input type="number" id="precio-venta" step="0.01" min="0" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label for="fecha-alta">Fecha de Alta:</label><br>
-                            <input type="date"
-                                id="fecha-alta"
-                                required
-                                class="form-control">
+                            <label for="fecha-alta" class="form-label">Fecha de Alta:</label>
+                            <input type="date" id="fecha-alta" required class="form-control">
                         </div>
-
                     </form>
-
                 </div>
 
                 <div class="modal-footer">
-
-                    <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal"
-                        id="btn-cancelar">
-
-                        Salir
-
-                    </button>
-
-                    <button type="button"
-                        class="btn btn-primary"
-                        id="btn-guardar">
-
-                        Guardar producto
-
-                    </button>
-
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btn-cancelar">Salir</button>
+                    <button type="button" class="btn btn-botanico" id="btn-guardar">Guardar producto</button>
                 </div>
-
             </div>
         </div>
     </div>
-
-
 
     <!-- MODAL EDITAR PRODUCTO -->
     <div class="modal fade" tabindex="-1" id="modal-editar-producto">
-
         <div class="modal-dialog">
-
             <div class="modal-content">
-
                 <div class="modal-header">
-
-                    <h5 class="modal-title">Editar producto</h5>
-
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                    </button>
-
+                    <h5 class="modal-title fw-bold" style="color: #1b4332;">Editar producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
-
                     <form id="formulario-editar-producto">
-
                         <input type="hidden" id="editar-id">
 
                         <div class="mb-3">
-                            <label>Nombre:</label>
-                            <input type="text"
-                                id="editar-nombre"
-                                required
-                                class="form-control">
+                            <label for="editar-nombre" class="form-label">Nombre:</label>
+                            <input type="text" id="editar-nombre" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label>Marca:</label>
-                            <input type="text"
-                                id="editar-marca"
-                                required
-                                class="form-control">
+                            <label for="editar-marca" class="form-label">Marca:</label>
+                            <input type="text" id="editar-marca" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label>Precio Unitario:</label>
-                            <input type="number"
-                                id="editar-precio-unitario"
-                                step="0.01"
-                                min="0"
-                                required
-                                class="form-control">
+                            <label for="editar-precio-unitario" class="form-label">Precio Unitario:</label>
+                            <input type="number" id="editar-precio-unitario" step="0.01" min="0" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label>Cantidad:</label>
-                            <input type="number"
-                                id="editar-cantidad"
-                                min="0"
-                                required
-                                class="form-control">
+                            <label for="editar-cantidad" class="form-label">Cantidad:</label>
+                            <input type="number" id="editar-cantidad" min="0" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label>Precio de Venta:</label>
-                            <input type="number"
-                                id="editar-precio-venta"
-                                step="0.01"
-                                min="0"
-                                required
-                                class="form-control">
+                            <label for="editar-precio-venta" class="form-label">Precio de Venta:</label>
+                            <input type="number" id="editar-precio-venta" step="0.01" min="0" required class="form-control">
                         </div>
 
                         <div class="mb-3">
-                            <label>Fecha de Alta:</label>
-                            <input type="date"
-                                id="editar-fecha-alta"
-                                required
-                                class="form-control">
+                            <label for="editar-fecha-alta" class="form-label">Fecha de Alta:</label>
+                            <input type="date" id="editar-fecha-alta" required class="form-control">
                         </div>
-
                     </form>
-
                 </div>
 
                 <div class="modal-footer">
-
-                    <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                        Cancelar
-
-                    </button>
-
-                    <button type="button"
-                        class="btn btn-primary"
-                        id="btn-actualizar">
-
-                        Actualizar producto
-
-                    </button>
-
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-botanico" id="btn-actualizar">Actualizar producto</button>
                 </div>
-
             </div>
         </div>
     </div>
-
-
 
     <!-- MODAL ELIMINAR PRODUCTO -->
     <div class="modal fade" tabindex="-1" id="modal-eliminar-producto">
-
         <div class="modal-dialog">
-
             <div class="modal-content">
-
                 <div class="modal-header">
-
-                    <h5 class="modal-title">Eliminar producto</h5>
-
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                    </button>
-
+                    <h5 class="modal-title text-danger fw-bold">Eliminar producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
-
                     <h5>¿Está seguro de que desea eliminar este producto?</h5>
-
                     <p class="mt-3">
-                        Producto:
-                        <strong id="nombre-producto-eliminar"></strong>
+                        Producto: <strong id="nombre-producto-eliminar"></strong>
                     </p>
-
-                    <p class="text-danger">
+                    <p class="text-danger mb-0">
                         Esta acción no se puede deshacer.
                     </p>
-
                 </div>
 
                 <div class="modal-footer">
-
-                    <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                        Salir
-
-                    </button>
-
-                    <button type="button"
-                        class="btn btn-danger"
-                        id="btn-confirmar-eliminar">
-
-                        Confirmar eliminación
-
-                    </button>
-
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Salir</button>
+                    <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar">Confirmar eliminación</button>
                 </div>
-
             </div>
         </div>
     </div>
 
-
-
     <!-- FOOTER -->
     <footer class="bg-dark text-white py-3 mt-auto">
-
         <div class="container-fluid">
-
             <div class="row align-items-center text-center">
-
                 <div class="col-md-6 text-md-start">
-
                     <span class="fw-semibold">
-                        Usuario: <?=$_SESSION['nombreUsuario']?>
+                        Usuario: <?= htmlspecialchars($nombreUsuario, ENT_QUOTES, 'UTF-8') ?>
                     </span>
-
                 </div>
-
                 <div class="col-md-6 text-md-end">
-
                     <small class="text-white-50">
+                        Rol: <?= htmlspecialchars($rolUsuario, ENT_QUOTES, 'UTF-8') ?> &middot; Vivero del Jardín Botánico
                     </small>
-
                 </div>
-
             </div>
-
         </div>
-
     </footer>
-
-
 
     <!-- LIBRERIAS -->
     <script src="../js/jquery-4.1.0.min.js"></script>
     <script src="../js/bootstrap.bundle.min.js"></script>
 
-    <!--<script src="../js/productos.js"></script>-->
-
     <script>
+        $(document).ready(function () {
 
-        $(document).ready(function() {
+            function escaparHtml(texto) {
+                return $("<div>").text(texto ?? "").html();
+            }
 
-            listadoProductos();
-
-
+            function formatoPrecio(valor) {
+                const numero = parseFloat(valor) || 0;
+                return "$" + numero.toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
 
             function listadoProductos() {
-
                 $.ajax({
-
-                    url: '../api/productos/ListadoProductos.php',
-                    type: 'GET',
-                    dataType: 'json',
-
-                    success: function(respuesta) {
-
+                    url: "../api/productos/ListadoProductos.php",
+                    type: "GET",
+                    dataType: "json",
+                    success: function (respuesta) {
                         if (respuesta.status) {
-
-                            console.log(respuesta);
-
                             $("#cuerpo-tabla").empty();
 
-                            $.each(respuesta.productos, function(indice, producto) {
+                            if (!respuesta.productos || respuesta.productos.length === 0) {
+                                $("#cuerpo-tabla").append(`
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted py-3">
+                                            No hay productos registrados.
+                                        </td>
+                                    </tr>
+                                `);
+                                return;
+                            }
 
-                                let ganancia = producto.precio_venta - producto.precio_unitario;
-
+                            $.each(respuesta.productos, function (indice, producto) {
                                 let fila = `
                                     <tr data-id="${producto.Id}">
-
-                                        <td>${producto.Nombre}</td>
-                                        <td>${producto.Marca}</td>
-                                        <td>$${producto.PrecioUnitario}</td>
-                                        <td>${producto.Cantidad}</td>
-                                        <td>$${producto.PrecioVenta}</td>
-                                        <td>${producto.FechaAlta}</td>
-                                        <td>$${producto.CantidadGanancia}</td>
-
-                                        <td>
-
+                                        <td>${escaparHtml(producto.Nombre)}</td>
+                                        <td>${escaparHtml(producto.Marca)}</td>
+                                        <td>${formatoPrecio(producto.PrecioUnitario)}</td>
+                                        <td>${escaparHtml(producto.Cantidad)}</td>
+                                        <td>${formatoPrecio(producto.PrecioVenta)}</td>
+                                        <td>${escaparHtml(producto.FechaAlta)}</td>
+                                        <td>${formatoPrecio(producto.CantidadGanancia)}</td>
+                                        <td class="text-center text-nowrap">
                                             <button type="button"
                                                 data-accion="editar"
                                                 data-id="${producto.Id}"
-                                                class="btn btn-outline-warning">
-
+                                                class="btn btn-outline-warning btn-sm me-1"
+                                                title="Editar">
                                                 <i class="fa-solid fa-pencil"></i>
-
                                             </button>
-
                                             <button type="button"
                                                 data-accion="eliminar"
                                                 data-id="${producto.Id}"
-                                                class="btn btn-outline-danger">
-
+                                                class="btn btn-outline-danger btn-sm"
+                                                title="Eliminar">
                                                 <i class="fa-regular fa-trash-can"></i>
-
                                             </button>
-
                                         </td>
-
                                     </tr>
                                 `;
 
                                 $("#cuerpo-tabla").append(fila);
-
                             });
-
                         }
-
                     },
-
-                    error: function(xhr, status, error) {
-
-                        console.error('Error en AJAX:', error);
-
+                    error: function (xhr, status, error) {
+                        console.error("Error en AJAX:", error);
                     }
-
                 });
-
             }
 
+            listadoProductos();
 
-            $("#btn-guardar").on("click", function() {
-
+            $("#btn-guardar").on("click", function () {
                 const formulario = $("#formulario-producto")[0];
 
-                // Validar campos obligatorios
                 if (!formulario.checkValidity()) {
-
                     formulario.reportValidity();
                     return;
-
                 }
 
-                // Obtener valores del formulario
-                let nombre = $("#nombre").val();
-                let marca = $("#marca").val();
+                let nombre = $("#nombre").val().trim();
+                let marca = $("#marca").val().trim();
                 let precioUnitario = parseFloat($("#precio-unitario").val());
-                let cantidad = parseInt($("#cantidad").val());
+                let cantidad = parseInt($("#cantidad").val(), 10);
                 let precioVenta = parseFloat($("#precio-venta").val());
                 let fechaAlta = $("#fecha-alta").val();
 
-
-                // Enviar datos mediante AJAX
                 $.ajax({
-
                     url: "../api/productos/AltaProductos.php",
                     type: "POST",
                     dataType: "json",
-
                     data: {
-
                         nombre: nombre,
                         marca: marca,
                         precio_unitario: precioUnitario,
                         cantidad: cantidad,
                         precio_venta: precioVenta,
                         fecha_alta: fechaAlta
-
                     },
-
-                    success: function(respuesta) {
-
+                    success: function (respuesta) {
                         if (respuesta.status) {
-
-                            // Calcular ganancia por unidad
-                            let ganancia = precioVenta - precioUnitario;
-
-                            // Formatear precios
-                            let formatoPrecio = function(precio) {
-
-                                return "$" + precio.toLocaleString("en-US", {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                });
-
-                            };
-
-
-                            // Crear nueva fila
-                            let fila = $("<tr>", {
-                                "data-id": respuesta.id
-                            });
-
-                            fila.append($("<td>").text(nombre));
-                            fila.append($("<td>").text(marca));
-                            fila.append($("<td>").text(formatoPrecio(precioUnitario)));
-                            fila.append($("<td>").text(cantidad));
-                            fila.append($("<td>").text(formatoPrecio(precioVenta)));
-                            fila.append($("<td>").text(fechaAlta));
-                            fila.append($("<td>").text(formatoPrecio(ganancia)));
-
-
-                            // Botones de acciones
-                            let indice = $("#cuerpo-tabla tr").length;
-
-                            let acciones = $("<td>");
-
-
-                            let btnEditar = $("<button>", {
-
-                                type: "button",
-                                class: "btn btn-outline-warning me-1",
-                                "data-accion": "editar",
-                                "data-id": respuesta.id
-
-                            }).html('<i class="fa-solid fa-pencil"></i>');
-
-
-                            let btnEliminar = $("<button>", {
-
-                                type: "button",
-                                class: "btn btn-outline-danger",
-                                "data-accion": "eliminar",
-                                "data-id": respuesta.id,
-                                "data-bs-toggle": "modal",
-                                "data-bs-target": "#modal-eliminar-producto"
-
-                            }).html('<i class="fa-regular fa-trash-can"></i>');
-
-
-                            acciones.append(btnEditar, btnEliminar);
-                            fila.append(acciones);
-
-
-                            // Agregar producto a la tabla
-                            $("#cuerpo-tabla").append(fila);
-
-
-                            // Limpiar formulario
                             formulario.reset();
 
-
-                            // Cerrar modal
                             let modal = bootstrap.Modal.getInstance(
                                 document.getElementById("modal-registrar-producto")
                             );
-
                             if (modal) {
                                 modal.hide();
                             }
 
                             alert(respuesta.mensaje);
-
+                            listadoProductos();
                         } else {
-
-                            alert(respuesta.mensaje);
-
+                            alert(respuesta.mensaje || "No se pudo registrar el producto.");
                         }
-
                     },
-
-                    error: function(xhr, status, error) {
-
+                    error: function (xhr, status, error) {
                         console.error("Error AJAX:", error);
                         console.error(xhr.responseText);
-
                         alert("Error al comunicarse con el servidor.");
-
                     }
-
                 });
-
             });
-
-
 
             let filaEliminar = null;
             let idEliminar = null;
 
-
-
-            $("#cuerpo-tabla").on("click", '[data-accion="eliminar"]', function() {
-
+            $("#cuerpo-tabla").on("click", '[data-accion="eliminar"]', function () {
                 filaEliminar = $(this).closest("tr");
-
                 idEliminar = $(this).attr("data-id") || filaEliminar.attr("data-id");
 
                 const nombreProducto = filaEliminar.find("td:eq(0)").text().trim();
-
                 $("#nombre-producto-eliminar").text(nombreProducto);
-
 
                 const modal = bootstrap.Modal.getOrCreateInstance(
                     document.getElementById("modal-eliminar-producto")
                 );
-
                 modal.show();
-
             });
 
-
-            $("#btn-confirmar-eliminar").on("click", function() {
-
+            $("#btn-confirmar-eliminar").on("click", function () {
                 if (!idEliminar || !filaEliminar) {
-
                     alert("No se pudo identificar el producto que deseas eliminar.");
                     return;
-
                 }
 
                 const boton = $(this);
-
                 boton.prop("disabled", true);
 
-
                 $.ajax({
-
                     url: "../api/productos/EliminarProductos.php",
                     type: "POST",
                     dataType: "json",
-
                     data: {
                         id: idEliminar
                     },
-
-                    success: function(respuesta) {
-
+                    success: function (respuesta) {
                         if (respuesta.status) {
-
-                            // Quitar producto de la tabla
-                            filaEliminar.remove();
-
-
-                            // Cerrar modal
                             const modal = bootstrap.Modal.getInstance(
                                 document.getElementById("modal-eliminar-producto")
                             );
-
                             if (modal) {
                                 modal.hide();
                             }
 
                             alert(respuesta.mensaje || "Producto eliminado correctamente.");
-
                             listadoProductos();
-
                         } else {
-
                             alert(respuesta.mensaje || "No se pudo eliminar el producto.");
-
                         }
-
                     },
-
-                    error: function(xhr, status, error) {
-
+                    error: function (xhr, status, error) {
                         console.error("Error AJAX al eliminar:", error);
                         console.error(xhr.responseText);
-
                         alert("Error al comunicarse con el servidor al eliminar.");
-
                     },
-
-                    complete: function() {
-
+                    complete: function () {
                         boton.prop("disabled", false);
-
                     }
-
                 });
-
             });
 
-
-
-            $("#cuerpo-tabla").on("click", '[data-accion="editar"]', function() {
-
+            $("#cuerpo-tabla").on("click", '[data-accion="editar"]', function () {
                 let fila = $(this).closest("tr");
-
                 let id = $(this).attr("data-id") || fila.attr("data-id");
 
                 let nombre = fila.find("td:eq(0)").text().trim();
                 let marca = fila.find("td:eq(1)").text().trim();
-
                 let precioUnitario = fila.find("td:eq(2)").text().replace(/[$,]/g, "").trim();
-
                 let cantidad = fila.find("td:eq(3)").text().trim();
-
                 let precioVenta = fila.find("td:eq(4)").text().replace(/[$,]/g, "").trim();
-
                 let fechaAlta = fila.find("td:eq(5)").text().trim();
-
 
                 $("#editar-id").val(id);
                 $("#editar-nombre").val(nombre);
@@ -841,58 +522,38 @@
                 $("#editar-precio-venta").val(precioVenta);
                 $("#editar-fecha-alta").val(fechaAlta);
 
-
                 let modal = bootstrap.Modal.getOrCreateInstance(
                     document.getElementById("modal-editar-producto")
                 );
-
                 modal.show();
-
             });
 
-
-
-            $("#btn-actualizar").on("click", function() {
-
+            $("#btn-actualizar").on("click", function () {
                 const formulario = $("#formulario-editar-producto")[0];
 
                 if (!formulario.checkValidity()) {
-
                     formulario.reportValidity();
                     return;
-
                 }
-
 
                 let id = $("#editar-id").val();
                 let nombre = $("#editar-nombre").val().trim();
                 let marca = $("#editar-marca").val().trim();
-
                 let precioUnitario = parseFloat($("#editar-precio-unitario").val());
-
                 let cantidad = parseInt($("#editar-cantidad").val(), 10);
-
                 let precioVenta = parseFloat($("#editar-precio-venta").val());
-
                 let fechaAlta = $("#editar-fecha-alta").val();
 
-
                 if (!id) {
-
                     alert("No se pudo identificar el producto que deseas actualizar.");
                     return;
-
                 }
 
-
                 $.ajax({
-
                     url: "../api/productos/EditarProductos.php",
                     type: "POST",
                     dataType: "json",
-
                     data: {
-
                         id: id,
                         nombre: nombre,
                         marca: marca,
@@ -900,110 +561,38 @@
                         cantidad: cantidad,
                         precio_venta: precioVenta,
                         fecha_alta: fechaAlta
-
                     },
-
-                    success: function(respuesta) {
-
+                    success: function (respuesta) {
                         if (respuesta.status) {
-
-                            let fila = $("#cuerpo-tabla tr").filter(function() {
-
-                                return String($(this).attr("data-id")) === String(id);
-
-                            });
-
-
-                            if (!fila.length) {
-
-                                listadoProductos();
-
-                            } else {
-
-                                let ganancia = precioVenta - precioUnitario;
-
-
-                                const formatoPrecio = function(precio) {
-
-                                    return "$" + precio.toLocaleString("en-US", {
-                                        minimumFractionDigits: 2,
-                                        maximumFractionDigits: 2
-                                    });
-
-                                };
-
-
-                                fila.find("td:eq(0)").text(nombre);
-                                fila.find("td:eq(1)").text(marca);
-                                fila.find("td:eq(2)").text(formatoPrecio(precioUnitario));
-                                fila.find("td:eq(3)").text(cantidad);
-                                fila.find("td:eq(4)").text(formatoPrecio(precioVenta));
-                                fila.find("td:eq(5)").text(fechaAlta);
-                                fila.find("td:eq(6)").text(formatoPrecio(ganancia));
-
-                            }
-
-
-                            // Cerrar modal
                             let modal = bootstrap.Modal.getInstance(
                                 document.getElementById("modal-editar-producto")
                             );
-
                             if (modal) {
                                 modal.hide();
                             }
 
-
                             formulario.reset();
-
                             alert(respuesta.mensaje);
-
                             listadoProductos();
-
                         } else {
-
                             alert(respuesta.mensaje || "No se pudo actualizar el producto.");
-
                         }
-
                     },
-
-                    error: function(xhr, status, error) {
-
+                    error: function (xhr, status, error) {
                         console.error("Error AJAX al actualizar:", error);
                         console.error(xhr.responseText);
-
                         alert("Error al comunicarse con el servidor al actualizar.");
-
                     }
-
                 });
-
             });
 
-
-            $("#modal-eliminar-producto").on("hidden.bs.modal", function() {
-
+            $("#modal-eliminar-producto").on("hidden.bs.modal", function () {
                 filaEliminar = null;
                 idEliminar = null;
-
                 $("#nombre-producto-eliminar").text("");
-
-            });
-
-
-            $("#btn-cerrar-sesion").on("click", function() {
-
-                if (confirm("Desea cerrar sesión?")) {
-
-                    window.location.href = "../login.html";
-
-                }
-
             });
 
         });
-
     </script>
 
 </body>
@@ -1011,9 +600,7 @@
 
 <?php
     } else {
-
         header('Location: ../login.html');
         exit;
-
     }
 ?>

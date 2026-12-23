@@ -4,114 +4,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesion - Proyecto Desarrollo Web</title>
+    <title>Iniciar Sesión - Vivero del Jardín Botánico</title>
     <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <style>
-        html, body {height: 100%;}
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
 
         body {
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #f5f5f5;
+            background: linear-gradient(135deg, #e9f5ee 0%, #f4f7f5 100%);
         }
 
-        .form-signin {
-            max-width: 330px;
-            padding: 1rem;
+        .login-card {
+            max-width: 400px;
             width: 100%;
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 0.75rem 2rem rgba(27, 67, 50, 0.12);
         }
 
-        .form-signin .form-floating:focus-within {
-            z-index: 2;
+        .brand-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1b4332;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
         }
 
-        .form-signin input[type="email"] {
-            margin-bottom: -1px;
-            border-bottom-right-radius: 0;
-            border-bottom-left-radius: 0;
+        .btn-botanico {
+            background-color: #1b4332;
+            border-color: #1b4332;
+            color: #ffffff;
         }
 
-        .form-signin input[type="password"] {
-            margin-bottom: 10px;
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
+        .btn-botanico:hover {
+            background-color: #2d6a4f;
+            border-color: #2d6a4f;
+            color: #ffffff;
         }
     </style>
 </head>
 
 <body>
+    <div class="container px-3">
+        <div class="card login-card mx-auto">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="brand-icon mb-3">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1" style="color: #1b4332;">Vivero del Jardín Botánico</h4>
+                    <p class="text-muted small mb-0">Sistema de Inventario y Tienda de Regalos</p>
+                </div>
 
-    <div class="container-fluid">
-        <div class="container form-signin">
-                <h2>Iniciar Sesion</h2>
-                <form id="formulario-login">                  
-                    <div>
-                        <label for="usuario">Usuario:</label>
-                        <input type="text" id="usuario" placeholder="Ingresa tu usuario" class="form-control" name="usuario">
+                <form id="formulario-login">
+                    <div class="mb-3">
+                        <label for="usuario" class="form-label fw-semibold">Correo electrónico</label>
+                        <input type="email"
+                               id="usuario"
+                               name="usuario"
+                               class="form-control"
+                               placeholder="correo@jardin.com"
+                               required
+                               autofocus>
                     </div>
-                    <br>
-                    <div>
-                        <label for="contrasenia">Contraseña:</label>
-                        <input type="password" id="contrasenia" placeholder="Ingresa tu contraseña" class="form-control" name="contrasenia">
+
+                    <div class="mb-4">
+                        <label for="contrasenia" class="form-label fw-semibold">Contraseña</label>
+                        <input type="password"
+                               id="contrasenia"
+                               name="contrasenia"
+                               class="form-control"
+                               placeholder="Ingresa tu contraseña"
+                               required>
                     </div>
-                    <br>
-                    <button type="button" class="btn btn-outline-primary w-100" id="btnIngresar">Ingresar</button>
+
+                    <button type="submit" class="btn btn-botanico w-100 py-2 fw-semibold" id="btnIngresar">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sesión
+                    </button>
                 </form>
-                <br>
-                <div class="alert alert-danger" id="mensaje-error" style="display: none;"></div>                
+
+                <div class="alert alert-danger mt-3 mb-0 py-2 small" id="mensaje-error" style="display: none;"></div>
+            </div>
         </div>
-
     </div>
+
     <script src="js/jquery-4.1.0.min.js"></script>
-    <!--<script src="js/login.js"></script>-->
-
     <script>
-        $(document).ready(function(){
-
-
-        function ingresar() {
-
-        var datos = ({
-                        usuario: $("#formulario-login [name='usuario']").val(),
-                        contrasenia: $("#formulario-login [name='contrasenia']").val()
-                    });
-
-
-        $.ajax({
-            url: 'api/valida-usuario.php',
-            type: 'POST',
-            data: datos,
-            dataType: 'json',
-            success: function (respuesta) {
-                if(respuesta.status)
-                    window.location.href = "index.php";
-                else
-                    $("#mensaje-error").show(500).html(respuesta.mensaje);
-            },
-            error: function (xhr, status, error) {
-                console.error('Error en AJAX:', error);
-            }
-        });
-        
-
-        }
-            
-        $("#btnIngresar").on("click",function(){
-            ingresar();
-        });
-
-        // Evento al presionar Enter en las cajas de texto
-        $("#usuario, #contrasenia").on("keydown", function(event){
-            if(event.key === "Enter"){
+        $(document).ready(function () {
+            $("#formulario-login").on("submit", function (event) {
                 event.preventDefault();
-                ingresar();
-            }
+
+                const formulario = this;
+                if (!formulario.checkValidity()) {
+                    formulario.reportValidity();
+                    return;
+                }
+
+                const boton = $("#btnIngresar");
+                const alerta = $("#mensaje-error");
+
+                alerta.hide().text("");
+                boton.prop("disabled", true);
+
+                $.ajax({
+                    url: "api/valida-usuario.php",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        usuario: $("#usuario").val().trim(),
+                        contrasenia: $("#contrasenia").val()
+                    },
+                    success: function (respuesta) {
+                        if (respuesta.status) {
+                            window.location.href = "index.php";
+                        } else {
+                            alerta.text(respuesta.mensaje || "No fue posible iniciar sesión.").fadeIn(200);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error en AJAX:", error);
+                        alerta.text("Error al comunicarse con el servidor.").fadeIn(200);
+                    },
+                    complete: function () {
+                        boton.prop("disabled", false);
+                    }
+                });
+            });
         });
-
-    });
     </script>
-
 </body>
 
 </html>

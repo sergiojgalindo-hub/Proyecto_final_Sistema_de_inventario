@@ -1,62 +1,69 @@
-  <?php 
+<?php
+header('Content-Type: application/json; charset=utf-8');
+session_start();
 
-    $user = $_POST["usuario"];
-    $password = $_POST["contrasenia"];
-    $status = false;
-    session_start();
+require_once "../config/conexion.php";
 
-    require_once "../config/conexion.php";
+$user = trim($_POST["usuario"] ?? "");
+$password = $_POST["contrasenia"] ?? "";
+$status = false;
+$mensaje = "";
 
+if ($user === "" || $password === "") {
+    echo json_encode([
+        'status' => false,
+        'mensaje' => 'Ingresa tu correo electrónico y contraseña.'
+    ]);
+    exit;
+}
 
-    try {
+if (!filter_var($user, FILTER_VALIDATE_EMAIL)) {
+    echo json_encode([
+        'status' => false,
+        'mensaje' => 'El formato del correo electrónico no es válido.'
+    ]);
+    exit;
+}
 
-        $conexion = new Conexion();
-        $pdo = $conexion->conectar();
+try {
+    $conexion = new Conexion();
+    $pdo = $conexion->conectar();
 
-        $sql = "SELECT * FROM usuarios where Correo = '".$user."' and Password = '".$password."'";
+    $sql = "SELECT Id, NombreCompleto, Correo, Password, Rol, Estado
+            FROM usuarios
+            WHERE Correo = :correo
+            LIMIT 1";
 
-        $consulta = $pdo->prepare($sql);
-        $consulta->execute();
+    $consulta = $pdo->prepare($sql);
+    $consulta->bindParam(':correo', $user, PDO::PARAM_STR);
+    $consulta->execute();
 
-        $usuarios = $consulta->fetchAll(PDO::FETCH_ASSOC);
+    $usuario = $consulta->fetch(PDO::FETCH_ASSOC);
 
-        if(count($usuarios) > 0)
-        {
-
-            if($usuarios[0]["EstaActivo"])
-            {
-                $status = true;
-                $_SESSION['autenticado'] = true;
-                $_SESSION["nombreUsuario"] = $usuarios[0]["Nombre"] . " " . $usuarios[0]["PrimerApellido"] . " " . $usuarios[0]["SegundoApellido"];
-                $mensaje = "";
-            }else
-            {
-                $status = false;
-                $mensaje = "Usuario inactivo";
-            }
-        }else{
-            $mensaje = "Usuario no encontrado";
-        }
-
-
-    } catch (PDOException $e) {
-
-        http_response_code(500);
-
-        echo json_encode([
-            'success' => false,
-            'mensaje' => 'Error al consultar los productos'
-        ]);
-
+    if (!$usuario || !password_verify($password, $usuario['Password'])) {
+        $mensaje = "Correo o contraseña incorrectos.";
+    } elseif ($usuario['Estado'] !== 'Activo') {
+        $mensaje = "Tu cuenta está inactiva. Contacta al administrador.";
+    } else {
+        session_regenerate_id(true);
+        $status = true;
+        $_SESSION['autenticado'] = true;
+        $_SESSION['idUsuario'] = $usuario['Id'];
+        $_SESSION['nombreUsuario'] = $usuario['NombreCompleto'];
+        $_SESSION['correoUsuario'] = $usuario['Correo'];
+        $_SESSION['rol'] = $usuario['Rol'];
+        $mensaje = "Inicio de sesión exitoso.";
     }
+} catch (PDOException $e) {
+    http_response_code(500);
+    echo json_encode([
+        'status' => false,
+        'mensaje' => 'Error al validar el usuario en el servidor.'
+    ]);
+    exit;
+}
 
-
-    $respuesta = [
-        'status' => $status,
-        'mensaje' => $mensaje
-    ];
-
-    echo json_encode($respuesta);
-
-
-
+echo json_encode([
+    'status' => $status,
+    'mensaje' => $mensaje
+]);
