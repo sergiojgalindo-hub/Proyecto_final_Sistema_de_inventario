@@ -25,7 +25,7 @@ if ($consulta->execute()) {
 
     $respuesta = [
         'status' => false,
-        'mensaje' => 'Error al elimnar el producto'
+        'mensaje' => 'Error al eliminar el producto'
     ];
 
 }
