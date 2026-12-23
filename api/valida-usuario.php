@@ -27,6 +27,7 @@
             {
                 $status = true;
                 $_SESSION['autenticado'] = true;
+                $_SESSION["nombreUsuario"] = $usuarios[0]["Nombre"] . " " . $usuarios[0]["PrimerApellido"] . " " . $usuarios[0]["SegundoApellido"];
                 $mensaje = "";
             }else
             {
